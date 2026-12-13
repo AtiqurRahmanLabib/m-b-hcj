@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Discipline Streak Tracker</title>
+    <meta
+      name="claude:search"
+      content="A dark-themed streak tracker that counts days, hours, minutes and seconds since a chosen start date. It unlocks award badges at milestones, lets you set or reset the start time, and shows motivating or teasing messages. Similar to a habit tracker or NoFap-style counter."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <script src="index.js" defer></script>
+</head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="app-title">🔥 Discipline Streak</h1>
+        <p class="app-subtitle">কতদিন নিজেকে কন্ট্রোলে রেখেছো — হিসাব এখানে</p>
+      </header>
+
+      <section class="card timer-card" aria-live="polite">
+        <div class="ring-wrapper">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7c5cff" />
+                <stop offset="100%" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="60" cy="60" r="52" />
+            <circle
+              id="ringProgress"
+              class="ring-progress"
+              cx="60"
+              cy="60"
+              r="52"
+            />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-days" id="ringDays">0</div>
+            <div class="ring-label">দিন</div>
+          </div>
+        </div>
+        <div class="clock">
+          <div class="clock-unit">
+            <div class="clock-value" id="clockDays">00</div>
+            <div class="clock-name">Days</div>
+          </div>
+          <div class="clock-unit">
+            <div class="clock-value" id="clockHours">00</div>
+            <div class="clock-name">Hours</div>
+          </div>
+          <div class="clock-unit">
+            <div class="clock-value" id="clockMinutes">00</div>
+            <div class="clock-name">Min</div>
+          </div>
+          <div class="clock-unit">
+            <div class="clock-value" id="clockSeconds">00</div>
+            <div class="clock-name">Sec</div>
+          </div>
+        </div>
+        <div class="message-box" id="messageBox"></div>
+        <div class="next-award" id="nextAward"></div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat">
+          <div class="stat-value" id="statBest">0d</div>
+          <div class="stat-name">সেরা streak</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statResets">0</div>
+          <div class="stat-name">রিসেট</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statAwards">0</div>
+          <div class="stat-name">Awards</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">🏆 Awards</h2>
+        <div class="awards-grid" id="awardsGrid"></div>
+      </section>
+
+      <section class="card controls">
+        <h2 class="section-title">⏱️ Time Set / Reset</h2>
+        <div class="field">
+          <label for="startInput">Streak শুরুর তারিখ ও সময়</label>
+          <input type="datetime-local" id="startInput" />
+        </div>
+        <div class="button-row">
+          <button class="btn-primary" id="saveStartButton">Time Set করো</button>
+          <button class="btn-danger" id="openResetButton">Reset, আবার মেরে দিয়েছি 🙃</button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="confirm-panel" id="confirmPanel">
+          <div>সত্যি reset করবে? এতদিনের streak শেষ হয়ে যাবে।</div>
+          <div class="button-row">
+            <button class="btn-danger" id="confirmResetButton">
+              হ্যাঁ বোকাচোদা আবারও মেরে দিলি 😑, Reset
+            </button>
+            <button class="btn-ghost" id="cancelResetButton">ভুলে ক্লিক করেছি সত্যি বলছি আমি হ্যান্ডেল মারিনি 🙂</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Timer সবসময় শুরুর timestamp থেকে হিসাব হয় — tab বন্ধ থাকলেও সময় ঠিক
+        থাকে। Data শুধু তোমার ব্রাউজারে সেভ থাকে।
+      </p>
+    </main>
+  </body>
+</html>
